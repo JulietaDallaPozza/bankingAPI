@@ -6,8 +6,6 @@ class Account(
     val name: String,
     val email: String,
     val country: String,
-    val amount: BigDecimal,
-
 ) {
     var balance: BigDecimal = BigDecimal.ZERO
         private set
@@ -24,8 +22,8 @@ class Account(
             throw IllegalArgumentException("Amount must be greater than zero")
         }
 
-        if (amount >= balance) {
-            throw IllegalArgumentException("Amount must be greater than balance")
+        if (amount > balance) {
+            throw IllegalArgumentException("Amount cannot be more than the balance")
         }
         balance = balance - amount //balance -= amount
     }
